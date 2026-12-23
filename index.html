@@ -15,175 +15,98 @@
       --color-red: #e74c3c;
       --color-blue: #3498db;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background-color: var(--bg-color); color: var(--text-color); padding-bottom: 70px; }
-
-    header { background-color: var(--primary-color); color: white; padding: 15px; text-align: center; }
-    header h1 { font-size: 1.8rem; }
-    header p { font-size: 0.85rem; margin-top: 4px; opacity: 0.9; }
-
+    header { background-color: var(--primary-color); color: white; padding: 12px 20px; display: flex; align-items: center; gap: 15px; }
+    header h1 { font-size: 1.5rem; text-align: left; margin: 0; }
+    header p { font-size: 0.8rem; margin: 0; text-align: left; opacity: 0.9; }
     nav.tabs { display: flex; background: #fff; border-bottom: 2px solid #ddd; }
     .tab-btn { flex: 1; padding: 12px; border: none; background: none; font-size: 1rem; font-weight: bold; color: #7f8c8d; cursor: pointer; border-bottom: 3px solid transparent; }
     .tab-btn.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
-
     .tab-content { display: none; padding: 15px; max-width: 900px; margin: 0 auto; }
     .tab-content.active { display: block; }
-
     .step-box { background: var(--card-bg); border-radius: 10px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
     .step-title { font-size: 1rem; font-weight: bold; margin-bottom: 12px; text-align: center; background: #eef2f5; padding: 8px; border-radius: 6px; }
-
     .grid-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
     .btn-option { padding: 12px 8px; border: 2px solid #ddd; border-radius: 8px; background: #fff; font-size: 0.9rem; font-weight: bold; cursor: pointer; text-align: center; }
     .btn-option.selected { border-color: var(--primary-color); background-color: #e8f8f5; color: var(--primary-color); }
-
     .pause-row { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px dashed #ddd; }
     .pause-label { font-weight: bold; margin-bottom: 8px; }
     .status-group { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn-status { flex: 1; min-width: 80px; padding: 10px; border: none; border-radius: 6px; color: white; font-weight: bold; font-size: 0.8rem; cursor: pointer; opacity: 0.4; }
     .btn-status.active { opacity: 1; transform: scale(1.02); }
-
     .bg-green { background-color: var(--color-green); }
     .bg-orange { background-color: var(--color-orange); }
     .bg-red { background-color: var(--color-red); }
     .bg-blue { background-color: var(--color-blue); }
-
     .timestamp-box { text-align: right; font-size: 0.85rem; color: #7f8c8d; margin-bottom: 10px; }
     .legend-box { display: flex; justify-content: space-around; background: #fff; padding: 10px; border-radius: 8px; margin-bottom: 15px; flex-wrap: wrap; gap: 8px; }
     .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: bold; }
     .badge { width: 22px; height: 22px; border-radius: 50%; color: white; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; }
-
     table.synth-table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; }
     table.synth-table th, table.synth-table td { padding: 8px 5px; text-align: center; border: 1px solid #eee; font-size: 0.85rem; }
     table.synth-table th { background: #34495e; color: white; }
     td.sector-cell { font-weight: bold; background: #f8f9fa; text-align: left; }
-
-    .renfort-container {
-  display: flex;
-  flex-direction: column; 
-  align-items: center;    
-  justify-content: center;
-  gap: 10px;             
-  margin: 15px auto 20px auto;
-  padding: 0 10px;
-  max-width: 900px;
-  text-align: center;
-}
-
-    .renfort-title {
-      font-weight: 600;
-      font-size: 1.05rem;
-      color: #2c3e50;
-    }
-
-    .renfort-label-badge {
-      background-color: #ff9800; /* Orange */
-      color: #000;
-      font-weight: bold;
-      padding: 8px 16px;
-      border-radius: 8px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.12);
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.95rem;
-    }
-
-    .renfort-buttons {
-      display: flex;
-      gap: 6px;
-    }
-
-    .btn-renfort {
-      border: none;
-      background-color: #cfd8dc; /* Gris inactif */
-      color: #263238;
-      font-weight: bold;
-      font-size: 1rem;
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    }
-
-    /* Bouton sélectionné (Vert) */
-    .btn-renfort.active {
-      background-color: #00e676; /* Vert actif */
-      color: #000;
-      transform: scale(1.05);
-    }
-    
+    .renfort-container { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; margin: 15px auto 20px auto; padding: 0 10px; max-width: 900px; text-align: center; }
+    .renfort-title { font-weight: 600; font-size: 1.05rem; color: #2c3e50; }
+    .renfort-label-badge { background-color: #ff9800; color: #000; font-weight: bold; padding: 8px 16px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.12); display: inline-flex; align-items: center; font-size: 0.95rem; }
+    .renfort-buttons { display: flex; gap: 6px; }
+    .btn-renfort { border: none; background-color: #cfd8dc; color: #263238; font-weight: bold; font-size: 1rem; width: 40px; height: 40px; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .btn-renfort.active { background-color: #00e676; color: #000; transform: scale(1.05); }
     #sync-status { position: fixed; bottom: 15px; right: 15px; background: #34495e; color: white; padding: 8px 15px; border-radius: 20px; font-size: 0.8rem; z-index: 1000; }
   </style>
-
-  <!-- Icônes & Manifeste -->
   <link rel="apple-touch-icon" href="https://i.ibb.co/SX6jDtYm/logo.png">
   <link rel="icon" type="image/png" sizes="192x192" href="https://i.ibb.co/SX6jDtYm/logo.png">
   <link rel="shortcut icon" href="https://i.ibb.co/SX6jDtYm/logo.png">
-  <link rel="manifest" href='data:application/manifest+json,{"name":"IADE Eats","short_name":"IADE Eats","start_url":".","display":"standalone","icons":[{"src":"https://i.ibb.co/SX6jDtYm/logo.png","sizes":"192x192","type":"image/png"},{"src":"https://i.ibb.co/SX6jDtYm/logo.png","sizes":"512x512","type":"image/png"}]}'>
   <meta name="apple-mobile-web-app-title" content="IADE Eats">
   <meta name="application-name" content="IADE Eats">
   <meta name="apple-mobile-web-app-capable" content="yes">
-
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  
 </head>
 <body>
-
-  <!-- Modal de connexion -->
-  <div id="login-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 9999;">
+  <div id="login-overlay" style="position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 9999;">
     <div style="background: white; padding: 30px; border-radius: 12px; max-width: 350px; width: 90%; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
       <h2 style="margin-top: 0; color: #1e293b;">Connexion IADE Eats</h2>
       <p style="color: #64748b; font-size: 0.9rem;">Veuillez saisir vos identifiants pour accéder à l'application.</p>
-      
       <form id="login-form" onsubmit="handleLogin(event)">
         <div style="margin-bottom: 15px; text-align: left;">
           <label style="font-size: 0.85rem; font-weight: bold; color: #334155;">Identifiant</label>
-          <input type="text" id="auth-id" required style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+          <input type="text" id="auth-id" required style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #cbd5e1; border-radius: 6px;">
         </div>
-        
         <div style="margin-bottom: 15px; text-align: left;">
           <label style="font-size: 0.85rem; font-weight: bold; color: #334155;">Mot de passe</label>
-          <input type="password" id="auth-pass" required style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+          <input type="password" id="auth-pass" required style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #cbd5e1; border-radius: 6px;">
         </div>
-
         <div style="margin-bottom: 20px; text-align: left; display: flex; align-items: center; gap: 8px;">
-          <input type="checkbox" id="remember-me" style="width: 16px; height: 16px;">
+          <input type="checkbox" id="remember-me" checked style="width: 16px; height: 16px;">
           <label for="remember-me" style="font-size: 0.85rem; color: #475569; cursor: pointer;">Se souvenir de moi</label>
         </div>
-
         <p id="login-error" style="color: #dc2626; font-size: 0.85rem; display: none; margin-bottom: 15px;">Identifiant ou mot de passe incorrect.</p>
-
         <button type="submit" style="width: 100%; background: #10b981; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer;">Se connecter</button>
       </form>
     </div>
   </div>
-  
-  <header style="display: flex; align-items: center; padding: 12px 20px; gap: 15px;">
+
+  <header>
     <img src="https://i.ibb.co/SX6jDtYm/logo.png" alt="Logo IADE Eats" style="height: 3.5cm; width: 3.5cm; border-radius: 8px; object-fit: cover;">
     <div>
-      <h1 style="font-size: 1.5rem; text-align: left; margin: 0;">IADE Eats</h1>
-      <p style="font-size: 0.8rem; margin: 0; text-align: left;">Suivi des différents niveaux (stomacal, vésical, caféïnique, nicotinique...) IADEsque en temps réel.</p>
+      <h1>IADE Eats</h1>
+      <p>Suivi des différents niveaux (stomacal, vésical, caféïnique, nicotinique...) IADEsque en temps réel.</p>
     </div>
   </header>
 
-  <!-- Bannière d'alerte Push -->
-  <div id="push-alert" style="display: none; background-color: #fee2e2; border-left: 5px solid #ef4444; color: #991b1b; padding: 15px; margin: 15px auto; max-width: 900px; border-radius: 8px; font-weight: normal; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+  <div id="push-alert" style="display: none; background-color: #fee2e2; border-left: 5px solid #ef4444; color: #991b1b; padding: 15px; margin: 15px auto; max-width: 900px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
     <span id="push-alert-message"></span>
   </div>
 
   <nav class="tabs">
-    <button class="tab-btn active" id="btn-tab1" onclick="switchTab('tab1')">Au menu ce jour 🍽️</button>
-    <button class="tab-btn" id="btn-tab2" onclick="switchTab('tab2')">Note du jour 📝</button>
+    <button type="button" class="tab-btn active" id="btn-tab1" onclick="switchTab('tab1')">Au menu ce jour</button>
+    <button type="button" class="tab-btn" id="btn-tab2" onclick="switchTab('tab2')">Note du jour</button>
   </nav>
 
-  <!-- Bloc Renfort -->
   <div class="renfort-container">
     <span class="renfort-title">Sélectionner le nombre de :</span>
-    <div class="renfort-label-badge">
-      Renfort dispo ce jour 💪
-    </div>
+    <div class="renfort-label-badge">Renfort dispo ce jour</div>
     <div class="renfort-buttons">
       <button type="button" class="btn-renfort active" onclick="selectRenfort(0)">0</button>
       <button type="button" class="btn-renfort" onclick="selectRenfort(1)">1</button>
@@ -191,216 +114,214 @@
       <button type="button" class="btn-renfort" onclick="selectRenfort(3)">3</button>
     </div>
   </div>
-  
-  <!-- Bouton pour ouvrir les stats -->
-<button onclick="ouvrirStats()" style="position: absolute; top: 15px; right: 15px; background: #34495e; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; z-index: 100; font-size: 0.9rem; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
-  📊 Stats
-</button>
 
-<!-- Structure de la modale des stats -->
-<div id="modalStats" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; overflow-y: auto; padding: 20px;">
-  <div style="background: white; max-width: 800px; margin: 30px auto; padding: 20px; border-radius: 12px; position: relative;">
-    <button onclick="fermerStats()" style="position: absolute; top: 15px; right: 15px; background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">Fermer X</button>
-    
-    <h2>Tableau de bord - Statistiques</h2>
-    
-    <!-- Graphique 1 : Donut global d'utilisation -->
-    <div style="margin-bottom: 30px;">
-      <h3>Utilisation Globale du Bloc</h3>
-      <canvas id="chartGlobalDonut"></canvas>
-    </div>
+  <button type="button" onclick="ouvrirStats()" style="position: absolute; top: 15px; right: 15px; background: #34495e; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; z-index: 100; font-size: 0.9rem; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">Stats</button>
 
-    <!-- Graphique 2 : Histogramme des pauses par secteur -->
-    <div style="margin-bottom: 30px;">
-      <h3>Pauses par Secteur (Histogramme)</h3>
-      <canvas id="chartSecteurBar"></canvas>
-    </div>
-
-    <!-- Graphique 3 : Corrélation usage / efficacité -->
-    <div style="margin-bottom: 30px;">
-      <h3>Corrélation Usage & Efficacité</h3>
-      <canvas id="chartCorrelation"></canvas>
+  <div id="modalStats" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; overflow-y: auto; padding: 20px;">
+    <div style="background: white; max-width: 800px; margin: 30px auto; padding: 20px; border-radius: 12px; position: relative;">
+      <button type="button" onclick="fermerStats()" style="position: absolute; top: 15px; right: 15px; background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">Fermer X</button>
+      <h2>Tableau de bord - Statistiques</h2>
+      <div style="margin-bottom: 30px;">
+        <h3>Utilisation Globale du Bloc</h3>
+        <canvas id="chartGlobalDonut"></canvas>
+      </div>
+      <div style="margin-bottom: 30px;">
+        <h3>Pauses par Secteur (Histogramme)</h3>
+        <canvas id="chartSecteurBar"></canvas>
+      </div>
+      <div style="margin-bottom: 30px;">
+        <h3>Corrélation Usage & Efficacité</h3>
+        <canvas id="chartCorrelation"></canvas>
+      </div>
     </div>
   </div>
-</div>
-  
-  <!-- ONGLET 1 -->
+
   <div id="tab1" class="tab-content active">
     <div class="step-box">
       <div class="step-title">1. Sélectionnez votre secteur</div>
       <div class="grid-buttons" id="sectors-grid"></div>
     </div>
-
     <div class="step-box" id="rooms-box" style="display: none;">
       <div class="step-title">2. Sélectionnez votre salle</div>
       <div class="grid-buttons" id="rooms-grid"></div>
     </div>
-
     <div class="step-box" id="actions-box" style="display: none;">
       <div class="step-title" id="selected-room-title">3. Statut des relais</div>
-      
       <div class="pause-row">
-        <div class="pause-label">Café matin ☕</div>
+        <div class="pause-label">Café matin</div>
         <div class="status-group">
-          <button class="btn-status bg-green" onclick="updateStatus('Café matin', 'Effectuée', this)">Effectuée</button>
-          <button class="btn-status bg-orange" onclick="updateStatus('Café matin', 'Besoin d\'un relais', this)">Besoin relais</button>
-          <button class="btn-status bg-red" onclick="updateStatus('Café matin', 'Non effectuée', this)">Non effectuée</button>
+          <button type="button" class="btn-status bg-green" onclick="updateStatus('Café matin', 'Effectuée', this)">Effectuée</button>
+          <button type="button" class="btn-status bg-orange" onclick="updateStatus('Café matin', 'Besoin d\'un relais', this)">Besoin relais</button>
+          <button type="button" class="btn-status bg-red" onclick="updateStatus('Café matin', 'Non effectuée', this)">Non effectuée</button>
         </div>
       </div>
-
       <div class="pause-row">
-        <div class="pause-label">Déjeuner 🍽️</div>
+        <div class="pause-label">Déjeuner</div>
         <div class="status-group">
-          <button class="btn-status bg-green" onclick="updateStatus('Déjeuner', 'Effectuée', this)">Effectuée</button>
-          <button class="btn-status bg-blue" onclick="updateStatus('Déjeuner', 'Pause prévue avec l\'équipe', this)">Pause prévue</button>
-          <button class="btn-status bg-orange" onclick="updateStatus('Déjeuner', 'Besoin d\'un relais', this)">Besoin relais</button>
-          <button class="btn-status bg-red" onclick="updateStatus('Déjeuner', 'Non effectuée', this)">Non effectuée</button>
+          <button type="button" class="btn-status bg-green" onclick="updateStatus('Déjeuner', 'Effectuée', this)">Effectuée</button>
+          <button type="button" class="btn-status bg-blue" onclick="updateStatus('Déjeuner', 'Pause prévue avec l\'équipe', this)">Pause prévue</button>
+          <button type="button" class="btn-status bg-orange" onclick="updateStatus('Déjeuner', 'Besoin d\'un relais', this)">Besoin relais</button>
+          <button type="button" class="btn-status bg-red" onclick="updateStatus('Déjeuner', 'Non effectuée', this)">Non effectuée</button>
         </div>
       </div>
-
       <div class="pause-row">
-        <div class="pause-label">Café après-midi ☕</div>
+        <div class="pause-label">Café après-midi</div>
         <div class="status-group">
-          <button class="btn-status bg-green" onclick="updateStatus('Café après-midi', 'Effectuée', this)">Effectuée</button>
-          <button class="btn-status bg-orange" onclick="updateStatus('Café après-midi', 'Besoin d\'un relais', this)">Besoin relais</button>
-          <button class="btn-status bg-red" onclick="updateStatus('Café après-midi', 'Non effectuée', this)">Non effectuée</button>
+          <button type="button" class="btn-status bg-green" onclick="updateStatus('Café après-midi', 'Effectuée', this)">Effectuée</button>
+          <button type="button" class="btn-status bg-orange" onclick="updateStatus('Café après-midi', 'Besoin d\'un relais', this)">Besoin relais</button>
+          <button type="button" class="btn-status bg-red" onclick="updateStatus('Café après-midi', 'Non effectuée', this)">Non effectuée</button>
         </div>
       </div>
-
       <div class="pause-row">
-        <div class="pause-label">Relais Plein 🛒</div>
+        <div class="pause-label">Relais Plein</div>
         <div class="status-group">
-          <button class="btn-status bg-green" onclick="updateStatus('Plein', 'Effectuée', this)">Effectuée</button>
-          <button class="btn-status bg-orange" onclick="updateStatus('Plein', 'Besoin d\'un relais', this)">Besoin relais</button>
-          <button class="btn-status bg-red" onclick="updateStatus('Plein', 'Non effectuée', this)">Non effectuée</button>
+          <button type="button" class="btn-status bg-green" onclick="updateStatus('Plein', 'Effectuée', this)">Effectuée</button>
+          <button type="button" class="btn-status bg-orange" onclick="updateStatus('Plein', 'Besoin d\'un relais', this)">Besoin relais</button>
+          <button type="button" class="btn-status bg-red" onclick="updateStatus('Plein', 'Non effectuée', this)">Non effectuée</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ONGLET 2 -->
   <div id="tab2" class="tab-content">
     <div class="timestamp-box" id="timestamp-display"></div>
-
     <div class="legend-box">
       <div class="legend-item"><span class="badge bg-green">V</span> Effectuée</div>
       <div class="legend-item"><span class="badge bg-blue">P</span> Pause prévue</div>
       <div class="legend-item"><span class="badge bg-orange">B</span> Besoin relais</div>
       <div class="legend-item"><span class="badge bg-red">X</span> Non effectuée</div>
     </div>
-
     <table class="synth-table">
       <thead>
         <tr>
           <th>Secteur</th>
           <th>Salle</th>
-          <th>Café ☕</th>
-          <th>Repas 🍽️</th>
-          <th>Café PM ☕</th>
-          <th>Plein 🛒</th>
+          <th>Café</th>
+          <th>Repas</th>
+          <th>Café PM</th>
+          <th>Plein</th>
         </tr>
       </thead>
       <tbody id="synth-tbody"></tbody>
     </table>
   </div>
 
-  <div id="sync-status">🟢 Prêt</div>
+  <div id="sync-status">Prêt</div>
 
-<!-- Bouton fixe Notifications (Bas-Gauche) -->
-<div id="push-floating-btn" onclick="toggleNotificationsFromBtn()" style="position: fixed; bottom: 15px; left: 15px; background: #34495e; color: white; padding: 8px 15px; border-radius: 20px; font-size: 0.8rem; z-index: 1000; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); user-select: none;">
-  <span id="push-icon">🔕</span>
-  <span id="push-label">Notifs OFF</span>
-</div>
-  
+  <div id="push-floating-btn" onclick="toggleNotificationsFromBtn()" style="position: fixed; bottom: 15px; left: 15px; background: #34495e; color: white; padding: 8px 15px; border-radius: 20px; font-size: 0.8rem; z-index: 1000; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); user-select: none;">
+    <span id="push-icon">🔔</span>
+    <span id="push-label">Notifs OFF</span>
+  </div>
+
   <script>
     const VALID_ID = "CHUnice";
     const VALID_PASS = "2974";
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbydPsjeyRnt4QhvHvj34z-P2IY3TXABlCemVGSPudkmQktQKJrDxqbMdJTJ6JqaXn4SiA/exec";
+    const AUTH_STORAGE_KEY = "iade_eats_auth";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbydPsjeyRnt4QhvHvj34z-P2IY3TXABICemVGSPudkmQktQKJrDxqbMdJTJ6JqaXn4SiA/exec";
 
     const MAPPING = [
-      { sector: "Urgences 🚨", rooms: ["S1", "S2"] },
-      { sector: "Neurochir 🧠", rooms: ["S3", "S4", "S5"] },
-      { sector: "Ophtalmo 👁️", rooms: ["S6", "S7"] },
-      { sector: "Uro 🚽", rooms: ["S8", "S9", "S20"] },
-      { sector: "Traumato 🔨", rooms: ["S10", "S15", "S16"] },
-      { sector: "Ortho 🦴", rooms: ["S11", "S12", "S13", "S14"] },
-      { sector: "Rép 👄", rooms: ["S17", "S18", "S19"] },
-      { sector: "Cardio 🫀", rooms: ["S21", "S22"] },
-      { sector: "Vasculaire 🩸", rooms: ["S23", "S24", "S25"] },
-      { sector: "Thorax 🫁", rooms: ["S26", "S27", "S28"] },
-      { sector: "SSPI Nord-Nord 🏥", rooms: ["SSPI Nord-Nord"] },
-      { sector: "NRI ☢️", rooms: ["SBiplan", "SMonoplan", "STDM"] }
-    ];
+  { sector: "Urgences 🚨", rooms: ["S1", "S2"] },
+  { sector: "Neurochir 🧠", rooms: ["S3", "S4", "S5"] },
+  { sector: "Ophtalmo 👁️", rooms: ["S6", "S7"] },
+  { sector: "Uro 🚽", rooms: ["S8", "S9", "S20"] },
+  { sector: "Traumato 🔨", rooms: ["S10", "S15", "S16"] },
+  { sector: "Ortho 🦴", rooms: ["S11", "S12", "S13", "S14"] },
+  { sector: "Rép 👄", rooms: ["S17", "S18", "S19"] },
+  { sector: "Cardio 🫀 ", rooms: ["S21", "S22"] },
+  { sector: "Vasculaire 🩸 ", rooms: ["S23", "S24", "S25"] },
+  { sector: "Thorax 🫁", rooms: ["S26", "S27", "S28"] },
+  { sector: "SSPI Nord-Nord 🏥", rooms: ["SSPI Nord-Nord"] },
+  { sector: "NRI ☢️", rooms: ["SBiplan", "SMonoplan", "STDM"] }
+];
 
     let selectedSector = null;
     let selectedRoom = null;
 
-    function checkAuthOnLoad() {
-      const savedAuth = localStorage.getItem("iade_eats_auth");
-      if (savedAuth === "true") {
-        document.getElementById("login-overlay").style.display = "none";
+    function applyPortalAuth(authStorageKey, validId, validPass, overlayId = "login-overlay") {
+      if (
+        localStorage.getItem(authStorageKey) === "true" ||
+        sessionStorage.getItem(authStorageKey) === "true"
+      ) {
+        const overlay = document.getElementById(overlayId);
+        if (overlay) overlay.style.display = "none";
+        return true;
       }
+
+      const params = new URLSearchParams(window.location.search);
+      const expectedToken = btoa(`${validId}:${validPass}`);
+      if (params.get("from") === "app-pasteur" && params.get("auth") === expectedToken) {
+        localStorage.setItem(authStorageKey, "true");
+        history.replaceState(null, "", window.location.pathname);
+        const overlay = document.getElementById(overlayId);
+        if (overlay) overlay.style.display = "none";
+        return true;
+      }
+      return false;
+    }
+
+    function checkAuthOnLoad() {
+      applyPortalAuth(AUTH_STORAGE_KEY, VALID_ID, VALID_PASS, "login-overlay");
     }
 
     function handleLogin(event) {
       event.preventDefault();
-      const inputId = document.getElementById("auth-id").value;
-      const inputPass = document.getElementById("auth-pass").value;
+      const inputId = document.getElementById("auth-id").value.trim();
+      const inputPass = document.getElementById("auth-pass").value.trim();
       const remember = document.getElementById("remember-me").checked;
       const errorMsg = document.getElementById("login-error");
 
       if (inputId === VALID_ID && inputPass === VALID_PASS) {
         if (remember) {
-          localStorage.setItem("iade_eats_auth", "true");
+          localStorage.setItem(AUTH_STORAGE_KEY, "true");
+        } else {
+          sessionStorage.setItem(AUTH_STORAGE_KEY, "true");
         }
+        errorMsg.style.display = "none";
         document.getElementById("login-overlay").style.display = "none";
       } else {
         errorMsg.style.display = "block";
       }
-    }    
+    }
 
     function getLocalRelays() {
       try {
         const todayStr = new Date().toISOString().slice(0, 10);
-        const savedDate = localStorage.getItem('iade_eats_relays_date');
-        
+        const savedDate = localStorage.getItem("iade_eats_relays_date");
         if (savedDate !== todayStr) {
-          localStorage.setItem('iade_eats_relays_date', todayStr);
-          localStorage.setItem('iade_eats_local_relays', '{}');
+          localStorage.setItem("iade_eats_relays_date", todayStr);
+          localStorage.setItem("iade_eats_local_relays", "{}");
           return {};
         }
-        return JSON.parse(localStorage.getItem('iade_eats_local_relays') || '{}');
-      } catch(e) {
+        return JSON.parse(localStorage.getItem("iade_eats_local_relays") || "{}");
+      } catch (e) {
         return {};
       }
     }
 
     function sendToGoogleSheet(payload, onSuccess) {
-      document.getElementById('sync-status').innerText = "⏳ Enregistrement...";
-
+      document.getElementById("sync-status").innerText = "Enregistrement...";
       const formData = new URLSearchParams();
-      formData.append('room', payload.room || '');
-      formData.append('pauseType', payload.pauseType || '');
-      formData.append('status', payload.status || '');
+      formData.append("room", payload.room || "");
+      formData.append("pauseType", payload.pauseType || "");
+      formData.append("status", payload.status || "");
       if (payload.renfort !== undefined) {
-        formData.append('renfort', payload.renfort);
+        formData.append("renfort", payload.renfort);
       }
-
       fetch(SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: formData.toString()
       })
-      .then(() => {
-        document.getElementById('sync-status').innerText = "🟢 Enregistré !";
-        if (onSuccess) onSuccess();
-        setTimeout(fetchSavedData, 1500);
-      })
-      .catch(err => {
-        console.error("Erreur d'envoi :", err);
-        document.getElementById('sync-status').innerText = "🔴 Erreur";
-      });
+        .then(() => {
+          document.getElementById("sync-status").innerText = "Enregistré !";
+          if (onSuccess) onSuccess();
+          setTimeout(fetchSavedData, 1500);
+        })
+        .catch(err => {
+          console.error("Erreur d'envoi :", err);
+          document.getElementById("sync-status").innerText = "Erreur";
+        });
     }
 
     function selectRenfort(count) {
@@ -408,254 +329,213 @@
       sendToGoogleSheet({ renfort: count });
     }
 
+    function normalizePauseType(type) {
+      if (!type) return "";
+      const t = type.toString().toLowerCase();
+      if (t.includes("après-midi") || t.includes("apres-midi") || t.includes("cafepm") || t.includes("pm")) return "CaféPM";
+      if (t.includes("matin") || (t.includes("café") && !t.includes("après-midi") && !t.includes("pm"))) return "Café";
+      if (t.includes("déjeuner") || t.includes("dejeuner") || t.includes("repas")) return "Repas";
+      if (t.includes("plein")) return "Plein";
+      return type;
+    }
+
     function resolveAlertLocally(room, pauseType) {
       const normPause = normalizePauseType(pauseType);
       const localRelays = getLocalRelays();
-      const key = room + '_' + normPause;
-      
+      const key = room + "_" + normPause;
       localRelays[key] = true;
-      localStorage.setItem('iade_eats_local_relays', JSON.stringify(localRelays));
-
-      if (typeof fetchSavedData === 'function') {
-        fetchSavedData();
-      }
+      localStorage.setItem("iade_eats_local_relays", JSON.stringify(localRelays));
+      fetchSavedData();
 
       const formData = new URLSearchParams();
-      formData.append('room', room);
-      formData.append('pauseType', normPause);
-      formData.append('status', 'Effectuée');
-      formData.append('isReplacement', 'true');
-
+      formData.append("room", room);
+      formData.append("pauseType", normPause);
+      formData.append("status", "Effectuée");
+      formData.append("isReplacement", "true");
       fetch(SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: formData.toString()
       }).then(() => {
-        setTimeout(() => {
-          if (typeof fetchSavedData === 'function') fetchSavedData();
-        }, 2000);
+        setTimeout(fetchSavedData, 2000);
       });
-    }
-    
-    function normalizePauseType(type) {
-      if (!type) return '';
-      const t = type.toString().toLowerCase();
-
-      if (t.includes('après-midi') || t.includes('apres-midi') || t.includes('cafepm') || t.includes('pm')) return 'CaféPM';
-      if (t.includes('matin') || (t.includes('café') && !t.includes('après-midi') && !t.includes('pm'))) return 'Café';
-      if (t.includes('déjeuner') || t.includes('dejeuner') || t.includes('repas')) return 'Repas';
-      if (t.includes('plein')) return 'Plein';
-
-      return type;
     }
 
     function switchTab(tabId) {
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-      
-      if (tabId === 'tab1') document.getElementById('btn-tab1').classList.add('active');
-      if (tabId === 'tab2') {
-        document.getElementById('btn-tab2').classList.add('active');
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      document.querySelectorAll(".tab-content").forEach(content => content.classList.remove("active"));
+      if (tabId === "tab1") document.getElementById("btn-tab1").classList.add("active");
+      if (tabId === "tab2") {
+        document.getElementById("btn-tab2").classList.add("active");
         fetchSavedData();
       }
-      
-      document.getElementById(tabId).classList.add('active');
+      document.getElementById(tabId).classList.add("active");
     }
 
     function syncRenfortFromSheet(data) {
       if (Array.isArray(data) && data.length > 1 && data[1][11] !== undefined) {
-        const val = parseInt(data[1][11]);
-        if (!isNaN(val) && val >= 0 && val <= 3) {
+        const val = parseInt(data[1][11], 10);
+        if (!Number.isNaN(val) && val >= 0 && val <= 3) {
           updateRenfortUI(val);
         }
       }
     }
 
     function updateRenfortUI(valeur) {
-      const buttons = document.querySelectorAll('.btn-renfort');
+      const buttons = document.querySelectorAll(".btn-renfort");
       buttons.forEach(btn => {
-        if (parseInt(btn.innerText) === valeur) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
+        btn.classList.toggle("active", parseInt(btn.innerText, 10) === valeur);
       });
     }
-    
+
     function fetchSavedData() {
       fetch(SCRIPT_URL)
         .then(response => response.json())
         .then(data => {
-          let itemsList = [];
-
+          const itemsList = [];
           if (Array.isArray(data) && data.length > 1) {
             syncRenfortFromSheet(data);
-
             for (let r = 1; r < data.length; r++) {
               const row = data[r];
               const room = row[1];
               if (!room) continue;
-
               itemsList.push(
-                { room: room, pauseType: "Café", status: row[2], replacementStatus: row[3] },
-                { room: room, pauseType: "Repas", status: row[4], replacementStatus: row[5] },
-                { room: room, pauseType: "CaféPM", status: row[6], replacementStatus: row[7] },
-                { room: room, pauseType: "Plein", status: row[8], replacementStatus: row[9] }
+                { room, pauseType: "Café", status: row[2], replacementStatus: row[3] },
+                { room, pauseType: "Repas", status: row[4], replacementStatus: row[5] },
+                { room, pauseType: "CaféPM", status: row[6], replacementStatus: row[7] },
+                { room, pauseType: "Plein", status: row[8], replacementStatus: row[9] }
               );
             }
           }
-
           itemsList.forEach(item => {
             if (item.status) {
               updateSynthBadge(item.room, item.pauseType, item.status);
             }
           });
-
           checkPendingAlerts(itemsList);
         })
         .catch(err => console.error("Erreur de récupération :", err));
     }
-    
+
     function renderSectors() {
-      const grid = document.getElementById('sectors-grid');
+      const grid = document.getElementById("sectors-grid");
       if (!grid) return;
-      grid.innerHTML = '';
+      grid.innerHTML = "";
       MAPPING.forEach(item => {
-        const btn = document.createElement('button');
-        btn.className = 'btn-option';
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-option";
         btn.innerText = item.sector;
-        btn.onclick = function() { selectSector(item, btn); };
+        btn.onclick = () => selectSector(item, btn);
         grid.appendChild(btn);
       });
     }
 
     function selectSector(item, btn) {
-      document.querySelectorAll('#sectors-grid .btn-option').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      
+      document.querySelectorAll("#sectors-grid .btn-option").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
       selectedSector = item;
       selectedRoom = null;
-      document.getElementById('actions-box').style.display = 'none';
-
-      const roomsBox = document.getElementById('rooms-box');
-      const roomsGrid = document.getElementById('rooms-grid');
-      roomsGrid.innerHTML = '';
-
+      document.getElementById("actions-box").style.display = "none";
+      const roomsBox = document.getElementById("rooms-box");
+      const roomsGrid = document.getElementById("rooms-grid");
+      roomsGrid.innerHTML = "";
       item.rooms.forEach(room => {
-        const rBtn = document.createElement('button');
-        rBtn.className = 'btn-option';
+        const rBtn = document.createElement("button");
+        rBtn.type = "button";
+        rBtn.className = "btn-option";
         rBtn.innerText = room;
-        rBtn.onclick = function() { selectRoom(room, rBtn); };
+        rBtn.onclick = () => selectRoom(room, rBtn);
         roomsGrid.appendChild(rBtn);
       });
-
-      roomsBox.style.display = 'block';
+      roomsBox.style.display = "block";
     }
 
     function selectRoom(room, btn) {
-      document.querySelectorAll('#rooms-grid .btn-option').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      
+      document.querySelectorAll("#rooms-grid .btn-option").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
       selectedRoom = room;
-      document.getElementById('selected-room-title').innerText = '3. Statut pour ' + room + ' (' + selectedSector.sector + ')';
-      document.getElementById('actions-box').style.display = 'block';
-      
-      document.querySelectorAll('.btn-status').forEach(b => b.classList.remove('active'));
+      document.getElementById("selected-room-title").innerText = "3. Statut pour " + room + " (" + selectedSector.sector + ")";
+      document.getElementById("actions-box").style.display = "block";
+      document.querySelectorAll(".btn-status").forEach(b => b.classList.remove("active"));
     }
 
     function updateStatus(pauseType, statusValue, btn) {
       if (!selectedRoom) return;
-
-      const parentRow = btn.closest('.pause-row');
+      const parentRow = btn.closest(".pause-row");
       if (parentRow) {
-        parentRow.querySelectorAll('.btn-status').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        parentRow.querySelectorAll(".btn-status").forEach(b => b.classList.remove("active"));
       }
-
+      btn.classList.add("active");
       sendToGoogleSheet({
         room: selectedRoom,
-        pauseType: pauseType,
+        pauseType,
         status: statusValue
-      }, function() {
+      }, () => {
         updateSynthBadge(selectedRoom, pauseType, statusValue);
       });
     }
 
+    function getSectorForRoom(roomName) {
+      const match = MAPPING.find(m => m.rooms.includes(roomName));
+      return match ? match.sector : "Secteur inconnu";
+    }
+
+    function needsRelay(status) {
+      if (!status) return false;
+      const str = status.toString().trim().toLowerCase();
+      if (str.includes("effectu") || str === "v") return false;
+      return str.includes("non") || str.includes("besoin") || str.includes("relais") || str === "b" || str === "x";
+    }
+
+    function updateAppBadge(count) {
+      if ("setAppBadge" in navigator) {
+        if (count > 0) {
+          navigator.setAppBadge(count).catch(err => console.error("Erreur badge", err));
+        } else {
+          navigator.clearAppBadge().catch(err => console.error("Erreur effacement badge", err));
+        }
+      }
+    }
+
     function checkPendingAlerts(data) {
-      const alertBox = document.getElementById('push-alert');
-      const alertMsg = document.getElementById('push-alert-message');
-
-      function getSectorForRoom(roomName) {
-        if (typeof MAPPING !== 'undefined') {
-          const match = MAPPING.find(m => m.rooms.includes(roomName));
-          if (match) return match.sector;
-        }
-        return "Secteur inconnu";
-      }
-
-      function needsRelay(status) {
-        if (!status) return false;
-        const str = status.toString().trim().toLowerCase();
-
-        if (str.includes("non")) {
-          return true;
-        }
-
-        if (str.includes("effectu") || str === "v") {
-          return false;
-        }
-
-        return str.includes("besoin") || str.includes("relais") || str === "b" || str === "x";
-      }
-      
-      function updateAppBadge(count) {
-        if ('setAppBadge' in navigator) {
-          if (count > 0) {
-            navigator.setAppBadge(count).catch(err => console.error("Erreur badge", err));
-          } else {
-            navigator.clearAppBadge().catch(err => console.error("Erreur effacement badge", err));
-          }
-        }
-      }
-
+      const alertBox = document.getElementById("push-alert");
+      const alertMsg = document.getElementById("push-alert-message");
       const now = new Date();
       const currentMinutes = now.getHours() * 60 + now.getMinutes();
 
       let activePauseType = null;
       let activePauseLabel = "";
-
-      if (currentMinutes >= 540 && currentMinutes < 690) { // 09h00 -> 11h30
+      if (currentMinutes >= 540 && currentMinutes < 690) {
         activePauseType = "Café";
-        activePauseLabel = "Café matin ☕";
-      } else if (currentMinutes >= 720 && currentMinutes < 870) { // 12h00 -> 14h30
+        activePauseLabel = "Café matin";
+      } else if (currentMinutes >= 720 && currentMinutes < 870) {
         activePauseType = "Repas";
-        activePauseLabel = "Déjeuner 🍽️";
-      } else if (currentMinutes >= 870 && currentMinutes <= 975) { // 14h30 -> 16h15
+        activePauseLabel = "Déjeuner";
+      } else if (currentMinutes >= 870 && currentMinutes <= 975) {
         activePauseType = "CaféPM";
-        activePauseLabel = "Café après-midi ☕";
-      } else if (currentMinutes >= 976 && currentMinutes <= 1050) { // 16h16 -> 17h30
+        activePauseLabel = "Café après-midi";
+      } else if (currentMinutes >= 976 && currentMinutes <= 1050) {
         activePauseType = "Plein";
-        activePauseLabel = "Relais plein 🛒";
+        activePauseLabel = "Relais plein";
       }
 
       if (!activePauseType) {
-        if (alertBox) alertBox.style.display = 'none';
+        if (alertBox) alertBox.style.display = "none";
         updateAppBadge(0);
         return;
       }
 
-      let activeAlerts = data.filter(item => {
-        const isMatchingPause = normalizePauseType(item.pauseType) === activePauseType;
-        return isMatchingPause && needsRelay(item.status);
-      });
+      const activeAlerts = data.filter(item =>
+        normalizePauseType(item.pauseType) === activePauseType && needsRelay(item.status)
+      );
 
       const localRelays = getLocalRelays();
-
       const pendingCount = activeAlerts.filter(item => {
         const normPause = normalizePauseType(item.pauseType);
-        const key = item.room + '_' + normPause;
-        const isDoneLocally = (localRelays && localRelays[key] === true);
+        const key = item.room + "_" + normPause;
+        const isDoneLocally = localRelays[key] === true;
         const isDoneInSheet = item.replacementStatus && item.replacementStatus.toLowerCase().includes("effectué");
         return !isDoneLocally && !isDoneInSheet;
       }).length;
@@ -663,70 +543,51 @@
       updateAppBadge(pendingCount);
 
       if (activeAlerts.length > 0 && alertBox && alertMsg) {
-        let html = `<strong style="font-size: 1rem;">🚨 Demandes de relais — ${activePauseLabel} :</strong>
-                    <ul style="margin: 8px 0 0 0; padding-left: 15px; list-style-type: none;">`;
-
+        let html = `<strong style="font-size: 1rem;">${activePauseLabel} :</strong> Demandes de relais<ul style="margin: 8px 0 0 0; padding-left: 15px; list-style-type: none;">`;
         activeAlerts.forEach(item => {
           const sector = getSectorForRoom(item.room);
           const normPause = normalizePauseType(item.pauseType);
-          const key = item.room + '_' + normPause;
-          
-          const isDoneLocally = (localRelays && localRelays[key] === true);
+          const key = item.room + "_" + normPause;
+          const isDoneLocally = localRelays[key] === true;
           const isDoneInSheet = item.replacementStatus && item.replacementStatus.toLowerCase().includes("effectué");
+          const actionHtml = (isDoneLocally || isDoneInSheet)
+            ? `<span style="color: #10b981; font-weight: bold; font-size: 0.85rem;">Relais effectué</span>`
+            : `<button type="button" onclick="resolveAlertLocally('${item.room}', '${item.pauseType}')" style="background: #10b981; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem;">Remplacement à effectuer</button>`;
 
-          let statusText = `L'IADE de la salle <strong>${item.room}</strong> (${sector}) a besoin d'un relais.`;
-
-          html += `
-            <li style="margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-              <span>• ${statusText}</span>
-              ${
-                (isDoneLocally || isDoneInSheet)
-                ? `<span style="color: #10b981; font-weight: bold; font-size: 0.85rem;">Relais effectué 👍</span>`
-                : `<button onclick="resolveAlertLocally('${item.room}', '${item.pauseType}')" 
-                           style="background: #10b981; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem;">
-                      Remplacement à effectuer 👍
-                   </button>`
-              }
-            </li>`;
+          html += `<li style="margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;"><span>L'IADE de la salle <strong>${item.room}</strong> (${sector}) a besoin d'un relais.</span>${actionHtml}</li>`;
         });
-
-        html += `</ul>`;
+        html += "</ul>";
         alertMsg.innerHTML = html;
-        alertBox.style.display = 'block';
+        alertBox.style.display = "block";
       } else if (alertBox) {
-        alertBox.style.display = 'none';
+        alertBox.style.display = "none";
       }
-    }    
-    
-    function renderSynthTable() {
-      const tbody = document.getElementById('synth-tbody');
-      if (!tbody) return;
-      tbody.innerHTML = '';
+    }
 
+    function renderSynthTable() {
+      const tbody = document.getElementById("synth-tbody");
+      if (!tbody) return;
+      tbody.innerHTML = "";
       MAPPING.forEach(item => {
         item.rooms.forEach((room, idx) => {
-          const tr = document.createElement('tr');
-
+          const tr = document.createElement("tr");
           if (idx === 0) {
-            const tdSec = document.createElement('td');
-            tdSec.className = 'sector-cell';
+            const tdSec = document.createElement("td");
+            tdSec.className = "sector-cell";
             tdSec.rowSpan = item.rooms.length;
             tdSec.innerText = item.sector;
             tr.appendChild(tdSec);
           }
-
-          const tdRoom = document.createElement('td');
-          tdRoom.style.fontWeight = 'bold';
+          const tdRoom = document.createElement("td");
+          tdRoom.style.fontWeight = "bold";
           tdRoom.innerText = room;
           tr.appendChild(tdRoom);
-
-          ['Café', 'Repas', 'CaféPM', 'Plein'].forEach(p => {
-            const td = document.createElement('td');
-            td.id = 'cell-' + room + '-' + p;
-            td.innerText = '-';
+          ["Café", "Repas", "CaféPM", "Plein"].forEach(p => {
+            const td = document.createElement("td");
+            td.id = "cell-" + room + "-" + p;
+            td.innerText = "-";
             tr.appendChild(td);
           });
-
           tbody.appendChild(tr);
         });
       });
@@ -734,320 +595,197 @@
 
     function updateSynthBadge(room, pauseType, status) {
       const normType = normalizePauseType(pauseType);
-      const cellId = 'cell-' + room + '-' + normType;
-      const cell = document.getElementById(cellId);
+      const cell = document.getElementById("cell-" + room + "-" + normType);
       if (!cell) return;
-
       const localRelays = getLocalRelays();
-      const key = room + '_' + normType;
+      const key = room + "_" + normType;
       const isDoneLocally = localRelays[key] === true;
+      const st = status ? status.toString().toLowerCase() : "";
 
-      let badgeHTML = '-';
-      const st = status ? status.toString().toLowerCase() : '';
-
-      if (isDoneLocally) {
-        badgeHTML = '<span class="badge bg-green">👍</span>';
-      } else if (st.includes('effectu') && !st.includes('non')) {
+      let badgeHTML = "-";
+      if (isDoneLocally || (st.includes("effectu") && !st.includes("non"))) {
         badgeHTML = '<span class="badge bg-green">V</span>';
-      } else if (st.includes('prévu') || st.includes('prevu')) {
+      } else if (st.includes("prévu") || st.includes("prevu")) {
         badgeHTML = '<span class="badge bg-blue">P</span>';
-      } else if (st.includes('besoin') || st.includes('relais')) {
+      } else if (st.includes("besoin") || st.includes("relais")) {
         badgeHTML = '<span class="badge bg-orange">B</span>';
-      } else if (st.includes('non')) {
+      } else if (st.includes("non")) {
         badgeHTML = '<span class="badge bg-red">X</span>';
       }
-
       cell.innerHTML = badgeHTML;
     }
 
-    document.addEventListener("DOMContentLoaded", function() {
-      if (typeof checkAuthOnLoad === 'function') {
-        checkAuthOnLoad();
-      }
-
-      if (typeof renderSectors === 'function') renderSectors();
-      if (typeof renderSynthTable === 'function') renderSynthTable();
-
-      fetchSavedData();
-
-      setInterval(fetchSavedData, 10000);
-
-      const today = new Date().toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-      const tsDisplay = document.getElementById('timestamp-display');
-      if (tsDisplay) {
-        tsDisplay.innerText = 'Date du jour : ' + today;
-      }
-    });
-
-    // --- GESTION DES NOTIFICATIONS (BOUTON FIXE BAS-GAUCHE) ---
-
-let swRegistration = null;
-
-if ('serviceWorker' in navigator && 'PushManager' in window) {
-  navigator.serviceWorker.register('sw.js')
-    .then(reg => {
-      swRegistration = reg;
-      checkNotificationStatus();
-    })
-    .catch(err => console.error('Erreur Service Worker :', err));
-}
-
-function checkNotificationStatus() {
-  const isSavedOn = localStorage.getItem('iade_eats_push_enabled') === 'true';
-  if (Notification.permission === 'granted' && isSavedOn) {
-    updatePushBtnUI(true);
-  } else {
-    updatePushBtnUI(false);
-  }
-}
-
-function updatePushBtnUI(enabled) {
-  const btn = document.getElementById('push-floating-btn');
-  const icon = document.getElementById('push-icon');
-  const label = document.getElementById('push-label');
-
-  if (!btn) return;
-
-  if (enabled) {
-    btn.style.background = "#2ecc71"; // Vert quand actif
-    icon.innerText = "🔔";
-    label.innerText = "Notifs ON";
-  } else {
-    btn.style.background = "#34495e"; // Sombre quand inactif
-    icon.innerText = "🔕";
-    label.innerText = "Notifs OFF";
-  }
-}
-  </script>
-    
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-  import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-messaging.js";
-
-  // Configuration Firebase
-  const firebaseConfig = {
-    apiKey: "AIzaSyAvpwp7EaLE_3PsepWQ8MiG_qG4lOdn1TI",
-    authDomain: "iade-eats.firebaseapp.com",
-    projectId: "iade-eats",
-    storageBucket: "iade-eats.firebasestorage.app",
-    messagingSenderId: "26924527992",
-    appId: "1:26924527992:web:868e8d37618dcdfc5c588d"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const messaging = getMessaging(app);
-
-  // Fonction de gestion du bouton de notifications
-  window.toggleNotificationsFromBtn = async function() {
-    const isCurrentlyOn = localStorage.getItem('iade_eats_push_enabled') === 'true';
-
-    if (!isCurrentlyOn) {
-      try {
-        // 1. Demander la permission au navigateur/téléphone
-        const permission = await Notification.requestPermission();
-
-        if (permission === 'granted') {
-          // 2. Enregistrement explicite du Service Worker dans le sous-dossier GitHub Pages
-          const swRegistration = await navigator.serviceWorker.register('/IADE-eats/firebase-messaging-sw.js');
-
-          // 3. Récupération du token en fournissant l'enregistrement
-          const token = await getToken(messaging, { 
-            vapidKey: 'BFhgfOIxErLSI9wRwwJQL-w69iAZNgDf2Kqk_tuVC3DsZf_hSkN9Ezce8J4OcYwyu7iETtaikLEl6GgeskPoeN0',
-            serviceWorkerRegistration: swRegistration
-          });
-
-          if (token) {
-            // 4. Envoyer le token à Google Apps Script
-            await fetch(SCRIPT_URL, {
-              method: "POST",
-              mode: "no-cors",
-              headers: { "Content-Type": "application/x-www-form-urlencoded" },
-              body: new URLSearchParams({
-                action: "subscribe_fcm",
-                token: token
-              }).toString()
-            });
-
-            // 5. Mettre à jour le bouton et le stockage local
-            localStorage.setItem('iade_eats_push_enabled', 'true');
-            if (typeof updatePushBtnUI === 'function') updatePushBtnUI(true);
-
-            alert("Notifications IADE Eats activées avec succès ! 🔔");
-          } else {
-            alert("Impossible de générer le jeton de notification.");
-          }
-        } else {
-          alert("Les notifications sont bloquées par votre navigateur ou votre téléphone.");
-          localStorage.setItem('iade_eats_push_enabled', 'false');
-          if (typeof updatePushBtnUI === 'function') updatePushBtnUI(false);
-        }
-      } catch (err) {
-        console.error("Erreur Firebase FCM :", err);
-        alert("Erreur lors de l'activation des notifications : " + err.message);
-        localStorage.setItem('iade_eats_push_enabled', 'false');
-        if (typeof updatePushBtnUI === 'function') updatePushBtnUI(false);
-      }
-    } else {
-      // Désactivation locale
-      localStorage.setItem('iade_eats_push_enabled', 'false');
-      if (typeof updatePushBtnUI === 'function') updatePushBtnUI(false);
-      alert("Notifications désactivées sur cet appareil.");
+    function checkNotificationStatus() {
+      const isSavedOn = localStorage.getItem("iade_eats_push_enabled") === "true";
+      updatePushBtnUI(Notification.permission === "granted" && isSavedOn);
     }
-  };
 
-  // Notification reçue quand l'application est ouverte au premier plan
-  onMessage(messaging, (payload) => {
-    if (payload.notification) {
-      alert(`🚨 ${payload.notification.title}\n${payload.notification.body}`);
-    }
-  });
-
-// --- GESTION DES STATISTIQUES (Graphiques Chart.js) ---
-
-  let chartsInstance = {};
-
- window.ouvrirStats = function() {
-  document.getElementById("modalStats").style.display = "block";
-  
-  // Ajout indispensable de ?action=stats pour que l'Apps Script exécute toutAnalyserPourStats()
-  fetch(SCRIPT_URL + "?action=stats")
-    .then(res => res.json())
-    .then(data => {
-      console.log("Données reçues pour les stats :", data);
-      afficherGraphiques(data);
-    })
-    .catch(err => console.error("Erreur de récupération des stats :", err));
-};
-  
-  window.fermerStats = function() {
-    document.getElementById("modalStats").style.display = "none";
-  }
-
-  function afficherGraphiques(stats) {
-    console.log("Données reçues :", stats);
-    if (!stats) return;
-
-const centerTextPlugin = {
-    id: 'centerText',
-    afterDraw(chart) {
-      if (chart.config.type !== 'doughnut') return;
-      
-      const { ctx, width, height } = chart;
-      ctx.save();
-      
-      const dataset = chart.data.datasets[0];
-      const actif = dataset.data[0] || 0;
-      const inoccupé = dataset.data[1] || 0;
-      const total = actif + inoccupé;
-      const pourcentage = total > 0 ? Math.round((actif / total) * 100) : 0;
-      
-      let message = "";
-      if (pourcentage >= 90) {
-        message = "🥳 Vous êtes au top !!!";
-      } else if (pourcentage >= 70) {
-        message = "Encore un petit effort 🤸";
+    function updatePushBtnUI(enabled) {
+      const btn = document.getElementById("push-floating-btn");
+      const icon = document.getElementById("push-icon");
+      const label = document.getElementById("push-label");
+      if (!btn) return;
+      if (enabled) {
+        btn.style.background = "#2ecc71";
+        icon.innerText = "🔔";
+        label.innerText = "Notifs ON";
       } else {
-        message = "On peut faire mieux 💪";
+        btn.style.background = "#34495e";
+        icon.innerText = "🔕";
+        label.innerText = "Notifs OFF";
       }
-
-      const centerX = chart.getDatasetMeta(0).data[0]?.x || width / 2;
-      const centerY = chart.getDatasetMeta(0).data[0]?.y || height / 2;
-
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      // Affichage du pourcentage
-      ctx.font = 'bold 24px sans-serif';
-      ctx.fillStyle = '#2c3e50';
-      ctx.fillText(pourcentage + "%", centerX, centerY - 12);
-
-      // Affichage du message d'encouragement
-      ctx.font = '12px sans-serif';
-      ctx.fillStyle = '#7f8c8d';
-      ctx.fillText(message, centerX, centerY + 14);
-
-      ctx.restore();
     }
-  };
-    
-    // 1. Donut Global d'utilisation
-    const ctxDonut = document.getElementById('chartGlobalDonut').getContext('2d');
-    if (chartsInstance.donut) chartsInstance.donut.destroy();
-    
-    const actif = stats.sallesActivesGlobalCumul || 0;
-    const total = stats.totalPotentiel || 1;
-    const inoccupé = Math.max(0, total - actif);
 
-    chartsInstance.donut = new Chart(ctxDonut, {
-      type: 'doughnut',
-      data: {
-        labels: ['Salles Actives', 'Disponibles / Inoccupées'],
-        datasets: [{
-          data: [actif, inoccupé],
-          backgroundColor: ['#00b074', '#e2e8f0']
-        }]
-      },
-      options: {
-        responsive: true,
-        plugins: { legend: { position: 'bottom' } }
+    document.addEventListener("DOMContentLoaded", () => {
+      checkAuthOnLoad();
+      renderSectors();
+      renderSynthTable();
+      fetchSavedData();
+      setInterval(fetchSavedData, 10000);
+      const today = new Date().toLocaleDateString("fr-FR", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+      const tsDisplay = document.getElementById("timestamp-display");
+      if (tsDisplay) tsDisplay.innerText = "Date du jour : " + today;
+      if ("serviceWorker" in navigator && "PushManager" in window) {
+        navigator.serviceWorker.register("sw.js").then(checkNotificationStatus).catch(err => console.error("Erreur Service Worker :", err));
       }
-      plugins: [centerTextPlugin]
     });
+  </script>
 
-    // 2. Histogramme des pauses par secteur
-    const ctxBar = document.getElementById('chartSecteurBar').getContext('2d');
-    if (chartsInstance.bar) chartsInstance.bar.destroy();
-    
-    const secteurs = Object.keys(stats.statsParSecteur || {});
-    const dataCaféMatin = secteurs.map(sec => stats.statsParSecteur[sec]["Café matin"]?.effectuee || 0);
-    const dataDejeuner = secteurs.map(sec => stats.statsParSecteur[sec]["Déjeuner"]?.effectuee || 0);
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-messaging.js";
 
-    chartsInstance.bar = new Chart(ctxBar, {
-      type: 'bar',
-      data: {
-        labels: secteurs,
-        datasets: [
-          {
-            label: 'Café Matin (Effectué)',
-            data: dataCaféMatin,
-            backgroundColor: '#3498db'
-          },
-          {
-            label: 'Déjeuner (Effectué)',
-            data: dataDejeuner,
-            backgroundColor: '#2ecc71'
+    const firebaseConfig = {
+      apiKey: "AlzaSyAvpwp7EaLE_3PsepWQ8MiG_qG4IOdn1TI",
+      authDomain: "iade-eats.firebaseapp.com",
+      projectId: "iade-eats",
+      storageBucket: "iade-eats.firebasestorage.app",
+      messagingSenderId: "26924527992",
+      appId: "1:26924527992:web:868e8d37618dcdfc5c588d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const messaging = getMessaging(app);
+    let chartsInstance = {};
+
+    window.toggleNotificationsFromBtn = async function() {
+      const isCurrentlyOn = localStorage.getItem("iade_eats_push_enabled") === "true";
+      if (!isCurrentlyOn) {
+        try {
+          const permission = await Notification.requestPermission();
+          if (permission === "granted") {
+            const swRegistration = await navigator.serviceWorker.register("/IADE-eats/firebase-messaging-sw.js");
+            const token = await getToken(messaging, {
+              vapidKey: "BFhgfOlxErLSI9wRwwJQL-w69iAZNgDf2Kqk_tuVC3DsZf_hSkN9Ezce8J4OcYwyu7iETtaikLEI6GgeskPoeN0",
+              serviceWorkerRegistration: swRegistration
+            });
+            if (token) {
+              await fetch(SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: new URLSearchParams({ action: "subscribe_fcm", token }).toString()
+              });
+              localStorage.setItem("iade_eats_push_enabled", "true");
+              updatePushBtnUI(true);
+              alert("Notifications IADE Eats activées avec succès !");
+            } else {
+              alert("Impossible de générer le jeton de notification.");
+            }
+          } else {
+            alert("Les notifications sont bloquées par votre navigateur ou votre téléphone.");
+            localStorage.setItem("iade_eats_push_enabled", "false");
+            updatePushBtnUI(false);
           }
-        ]
-      },
-      options: {
-        responsive: true,
-        scales: {
-          x: { stacked: true },
-          y: { stacked: true, beginAtZero: true }
+        } catch (err) {
+          console.error("Erreur Firebase FCM:", err);
+          alert("Erreur lors de l'activation des notifications: " + err.message);
+          localStorage.setItem("iade_eats_push_enabled", "false");
+          updatePushBtnUI(false);
         }
+      } else {
+        localStorage.setItem("iade_eats_push_enabled", "false");
+        updatePushBtnUI(false);
+        alert("Notifications désactivées sur cet appareil.");
+      }
+    };
+
+    onMessage(messaging, payload => {
+      if (payload.notification) {
+        alert(`${payload.notification.title}\n${payload.notification.body}`);
       }
     });
-  }
 
-  function applyPortalAuth(authStorageKey, validId, validPass, overlayId = "login-overlay") {
-  if (localStorage.getItem(authStorageKey) === "true") {
-    const overlay = document.getElementById(overlayId);
-    if (overlay) overlay.style.display = "none";
-    return;
-  }
+    window.ouvrirStats = function() {
+      document.getElementById("modalStats").style.display = "block";
+      fetch(SCRIPT_URL + "?action=stats")
+        .then(res => res.json())
+        .then(data => afficherGraphiques(data))
+        .catch(err => console.error("Erreur de récupération des stats :", err));
+    };
 
-  const params = new URLSearchParams(window.location.search);
-  const expectedToken = btoa(`${validId}:${validPass}`);
-  if (params.get("from") === "app-pasteur" && params.get("auth") === expectedToken) {
-    localStorage.setItem(authStorageKey, "true");
-    history.replaceState(null, "", window.location.pathname);
-    const overlay = document.getElementById(overlayId);
-    if (overlay) overlay.style.display = "none";
-  }
-}
-document.addEventListener("DOMContentLoaded", () => {
-  applyPortalAuth("iade_eats_auth", "CHUnice", "2974");
-});
+    window.fermerStats = function() {
+      document.getElementById("modalStats").style.display = "none";
+    };
 
+    function afficherGraphiques(stats) {
+      if (!stats) return;
+      const centerTextPlugin = {
+        id: "centerText",
+        afterDraw(chart) {
+          if (chart.config.type !== "doughnut") return;
+          const { ctx, width, height } = chart;
+          ctx.save();
+          const dataset = chart.data.datasets[0];
+          const actif = dataset.data[0] || 0;
+          const inoccupé = dataset.data[1] || 0;
+          const total = actif + inoccupé;
+          const pourcentage = total > 0 ? Math.round((actif / total) * 100) : 0;
+          const message = pourcentage >= 90 ? "Vous êtes au top !!!" : pourcentage >= 70 ? "Encore un petit effort" : "On peut faire mieux";
+          const centerX = chart.getDatasetMeta(0).data[0]?.x || width / 2;
+          const centerY = chart.getDatasetMeta(0).data[0]?.y || height / 2;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.font = "bold 24px sans-serif";
+          ctx.fillStyle = "#2c3e50";
+          ctx.fillText(pourcentage + "%", centerX, centerY - 12);
+          ctx.font = "12px sans-serif";
+          ctx.fillStyle = "#7f8c8d";
+          ctx.fillText(message, centerX, centerY + 14);
+          ctx.restore();
+        }
+      };
 
-</script>
+      const ctxDonut = document.getElementById("chartGlobalDonut").getContext("2d");
+      if (chartsInstance.donut) chartsInstance.donut.destroy();
+      const actif = stats.sallesActivesGlobalCumul || 0;
+      const total = stats.totalPotentiel || 1;
+      const inoccupé = Math.max(0, total - actif);
+      chartsInstance.donut = new Chart(ctxDonut, {
+        type: "doughnut",
+        data: {
+          labels: ["Salles Actives", "Disponibles / Inoccupées"],
+          datasets: [{ data: [actif, inoccupé], backgroundColor: ["#00b074", "#e2e8f0"] }]
+        },
+        options: { responsive: true, plugins: { legend: { position: "bottom" } } },
+        plugins: [centerTextPlugin]
+      });
+
+      const ctxBar = document.getElementById("chartSecteurBar").getContext("2d");
+      if (chartsInstance.bar) chartsInstance.bar.destroy();
+      const secteurs = Object.keys(stats.statsParSecteur || {});
+      chartsInstance.bar = new Chart(ctxBar, {
+        type: "bar",
+        data: {
+          labels: secteurs,
+          datasets: [
+            { label: "Café Matin (Effectué)", data: secteurs.map(sec => stats.statsParSecteur[sec]["Café matin"]?.effectuee || 0), backgroundColor: "#3498db" },
+            { label: "Déjeuner (Effectué)", data: secteurs.map(sec => stats.statsParSecteur[sec]["Déjeuner"]?.effectuee || 0), backgroundColor: "#2ecc71" }
+          ]
+        },
+        options: { responsive: true, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } } }
+      });
+    }
+  </script>
+</body>
+</html>
