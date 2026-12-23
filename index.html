@@ -1029,4 +1029,22 @@ const centerTextPlugin = {
     });
   }
 
+  function applyPortalAuth(authStorageKey, validId, validPass, overlayId = "login-overlay") {
+  if (localStorage.getItem(authStorageKey) === "true") {
+    const overlay = document.getElementById(overlayId);
+    if (overlay) overlay.style.display = "none";
+    return;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const expectedToken = btoa(`${validId}:${validPass}`);
+  if (params.get("from") === "app-pasteur" && params.get("auth") === expectedToken) {
+    localStorage.setItem(authStorageKey, "true");
+    history.replaceState(null, "", window.location.pathname);
+    const overlay = document.getElementById(overlayId);
+    if (overlay) overlay.style.display = "none";
+  }
+}
+
+
 </script>
